@@ -12,7 +12,24 @@ gsap.registerPlugin(ScrollTrigger);
 export let lenis: Lenis | null = null;
 
 const Navbar = () => {
-  const { openModal } = usePrivateAuth();
+  const { openModal, isAuthenticated } = usePrivateAuth();
+
+  const handleOpjClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (isAuthenticated) {
+      const personalAppUrl = (
+        import.meta.env.VITE_PERSONAL_APP_URL ||
+        import.meta.env.VITE_PERSONAL_URL ||
+        (import.meta.env.PROD
+          ? "https://portfolio-personal-mu-ruddy.vercel.app"
+          : "http://localhost:5174")
+      ).replace(/\/$/, "");
+      window.location.href = personalAppUrl;
+    } else {
+      openModal();
+    }
+  };
 
   useEffect(() => {
 
@@ -87,12 +104,11 @@ const Navbar = () => {
             textDecoration: "none",
             textAlign: "left",
             display: "inline-block",
+            position: "relative",
+            zIndex: 10000,
+            pointerEvents: "auto",
           }}
-          onClick={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            openModal();
-          }}
+          onClick={handleOpjClick}
         >
           OPJ
         </button>
